@@ -179,6 +179,18 @@
       "matchDatasources": [
         "docker"
       ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "matchJsonata": [
+        "$exists(currentValue) = false or $contains(currentValue, /^v?[0-9]/) = false"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
       "matchPackageNames": [
         "surnet/alpine-python-wkhtmltopdf"
       ],
