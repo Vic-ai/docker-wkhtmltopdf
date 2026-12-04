@@ -171,7 +171,11 @@
         "public.ecr.aws/**",
         "registry.k8s.io/**",
         "quay.io/**",
-        "/^\\d+\\.dkr\\.ecr\\.[a-z0-9-]+\\.amazonaws\\.com\\//"
+        "/^\\d+\\.dkr\\.ecr\\.[a-z0-9-]+\\.amazonaws\\.com\\//",
+        "dhi.io/**",
+        "docker.elastic.co/**",
+        "mcr.microsoft.com/**",
+        "gcr.io/**"
       ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
