@@ -70,7 +70,8 @@
         "ruby-version",
         "actions/python-versions",
         "actions/go-versions",
-        "actions/node-versions"
+        "actions/node-versions",
+        "/^dhi\\.io/(?:python|node|elixir|erlang|golang|ruby)$/"
       ],
       "separateMinorPatch": true
     },
@@ -103,7 +104,8 @@
         "ruby-version",
         "actions/python-versions",
         "actions/go-versions",
-        "actions/node-versions"
+        "actions/node-versions",
+        "/^dhi\\.io/(?:python|node|elixir|erlang|golang|ruby)$/"
       ],
       "matchUpdateTypes": [
         "minor"
@@ -148,7 +150,8 @@
         "ruby-version",
         "actions/python-versions",
         "actions/go-versions",
-        "actions/node-versions"
+        "actions/node-versions",
+        "/^dhi\\.io/(?:python|node|elixir|erlang|golang|ruby)$/"
       ],
       "matchUpdateTypes": [
         "patch"
@@ -256,7 +259,10 @@
       ],
       "internalChecksFilter": "none",
       "semanticCommitType": "fix",
-      "prPriority": 10
+      "prPriority": 10,
+      "statusCheckWhen": {
+        "minimumReleaseAge": "never"
+      }
     }
   ]
 }
