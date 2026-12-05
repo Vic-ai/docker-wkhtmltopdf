@@ -9,13 +9,15 @@
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "enabled": true,
-    "minimumReleaseAge": null,
+    "minimumReleaseAge": "7 days",
+    "rangeStrategy": "bump",
+    "prConcurrentLimit": 10,
     "groupName": null,
     "schedule": []
   },
   "draftPR": true,
   "automerge": false,
-  "prConcurrentLimit": 5,
+  "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
   "dependencyDashboard": {
     "enabled": false
@@ -42,6 +44,7 @@
     {
       "matchDatasources": [
         "docker",
+        "npm",
         "node-version",
         "python-version",
         "ruby-version",
@@ -54,6 +57,7 @@
         "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io|public\\.ecr\\.aws/docker)/)?(?:library/)?(?:python|node|elixir|erlang|golang|ruby)$/",
         "/^(?:docker\\.io/)?(?:cimg|circleci)/(?:python|node|elixir|erlang|go|golang|ruby)$/",
         "/^(?:docker\\.io/)?hexpm/(?:elixir|erlang)$/",
+        "/^(?:docker\\.io/)?oven/bun$/",
         "public.ecr.aws/lambda/**",
         "python/cpython",
         "nodejs/node",
@@ -61,6 +65,8 @@
         "erlang/otp",
         "golang/go",
         "ruby/ruby",
+        "oven-sh/bun",
+        "bun",
         "ruby-version",
         "actions/python-versions",
         "actions/go-versions",
@@ -71,6 +77,7 @@
     {
       "matchDatasources": [
         "docker",
+        "npm",
         "node-version",
         "python-version",
         "ruby-version",
@@ -83,6 +90,7 @@
         "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io|public\\.ecr\\.aws/docker)/)?(?:library/)?(?:python|node|elixir|erlang|golang|ruby)$/",
         "/^(?:docker\\.io/)?(?:cimg|circleci)/(?:python|node|elixir|erlang|go|golang|ruby)$/",
         "/^(?:docker\\.io/)?hexpm/(?:elixir|erlang)$/",
+        "/^(?:docker\\.io/)?oven/bun$/",
         "public.ecr.aws/lambda/**",
         "python/cpython",
         "nodejs/node",
@@ -90,6 +98,8 @@
         "erlang/otp",
         "golang/go",
         "ruby/ruby",
+        "oven-sh/bun",
+        "bun",
         "ruby-version",
         "actions/python-versions",
         "actions/go-versions",
@@ -112,6 +122,7 @@
     {
       "matchDatasources": [
         "docker",
+        "npm",
         "node-version",
         "python-version",
         "ruby-version",
@@ -124,6 +135,7 @@
         "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io|public\\.ecr\\.aws/docker)/)?(?:library/)?(?:python|node|elixir|erlang|golang|ruby)$/",
         "/^(?:docker\\.io/)?(?:cimg|circleci)/(?:python|node|elixir|erlang|go|golang|ruby)$/",
         "/^(?:docker\\.io/)?hexpm/(?:elixir|erlang)$/",
+        "/^(?:docker\\.io/)?oven/bun$/",
         "public.ecr.aws/lambda/**",
         "python/cpython",
         "nodejs/node",
@@ -131,6 +143,8 @@
         "erlang/otp",
         "golang/go",
         "ruby/ruby",
+        "oven-sh/bun",
+        "bun",
         "ruby-version",
         "actions/python-versions",
         "actions/go-versions",
@@ -211,6 +225,38 @@
         "minor"
       ],
       "enabled": false
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchJsonata": [
+        "$exists(managerData.yarnLock) = false"
+      ],
+      "enabled": true
+    },
+    {
+      "matchManagers": [
+        "pipenv"
+      ],
+      "enabled": false
+    },
+    {
+      "matchJsonata": [
+        "isVulnerabilityAlert = true and (vulnerabilitySeverity in [\"HIGH\", \"CRITICAL\"] or $count(prBodyNotes[$contains($, /\\n#### Severity\\n(- CVSS Score: [0-9.]+ \\/ 10 \\()?(High|Critical)\\b/)]) > 0)"
+      ],
+      "internalChecksFilter": "none",
+      "semanticCommitType": "fix",
+      "prPriority": 10
     }
   ]
 }
