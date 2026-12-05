@@ -255,7 +255,7 @@
     },
     {
       "matchJsonata": [
-        "isVulnerabilityAlert = true and (vulnerabilitySeverity in [\"HIGH\", \"CRITICAL\"] or $count(prBodyNotes[$contains($, /\\n#### Severity\\n(- CVSS Score: [0-9.]+ \\/ 10 \\()?(High|Critical)\\b/)]) > 0)"
+        "isVulnerabilityAlert = true and (vulnerabilitySeverity in [\"HIGH\", \"CRITICAL\"] or $count(prBodyNotes[$contains($, /\\n#### Severity\\n(- CVSS Score: [0-9.]+ \\/ 10 \\()?(High|Critical)\\b/)]) > 0 or ($count(prBodyNotes[$contains($, /\\n#### Severity\\n(- CVSS Score: [0-9.]+ \\/ 10 \\()?(Low|Medium|Moderate|None)\\b/)]) = 0 and $not(vulnerabilitySeverity in [\"LOW\", \"MEDIUM\", \"MODERATE\"])))"
       ],
       "internalChecksFilter": "none",
       "semanticCommitType": "fix",
