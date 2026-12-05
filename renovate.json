@@ -1,0 +1,268 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "internalChecksFilter": "strict",
+  "minimumReleaseAgePackageManagerSync": true,
+  "minimumReleaseAgePackageManager": "7 days",
+  "prCreation": "immediate",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": "7 days",
+    "rangeStrategy": "bump",
+    "prConcurrentLimit": 10,
+    "groupName": null,
+    "schedule": []
+  },
+  "draftPR": true,
+  "automerge": false,
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
+  "dependencyDashboard": {
+    "enabled": false
+  },
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "separateMajorMinor": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* * * * 1"
+    ],
+    "minimumReleaseAge": null
+  },
+  "forkProcessing": "enabled",
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "matchDatasources": [
+        "docker",
+        "npm",
+        "node-version",
+        "python-version",
+        "ruby-version",
+        "golang-version",
+        "hexpm-bob",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io|public\\.ecr\\.aws/docker)/)?(?:library/)?(?:python|node|elixir|erlang|golang|ruby)$/",
+        "/^(?:docker\\.io/)?(?:cimg|circleci)/(?:python|node|elixir|erlang|go|golang|ruby)$/",
+        "/^(?:docker\\.io/)?hexpm/(?:elixir|erlang)$/",
+        "/^(?:docker\\.io/)?oven/bun$/",
+        "public.ecr.aws/lambda/**",
+        "python/cpython",
+        "nodejs/node",
+        "elixir-lang/elixir",
+        "erlang/otp",
+        "golang/go",
+        "ruby/ruby",
+        "oven-sh/bun",
+        "bun",
+        "ruby-version",
+        "actions/python-versions",
+        "actions/go-versions",
+        "actions/node-versions",
+        "/^dhi\\.io/(?:python|node|elixir|erlang|golang|ruby)$/"
+      ],
+      "separateMinorPatch": true
+    },
+    {
+      "matchDatasources": [
+        "docker",
+        "npm",
+        "node-version",
+        "python-version",
+        "ruby-version",
+        "golang-version",
+        "hexpm-bob",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io|public\\.ecr\\.aws/docker)/)?(?:library/)?(?:python|node|elixir|erlang|golang|ruby)$/",
+        "/^(?:docker\\.io/)?(?:cimg|circleci)/(?:python|node|elixir|erlang|go|golang|ruby)$/",
+        "/^(?:docker\\.io/)?hexpm/(?:elixir|erlang)$/",
+        "/^(?:docker\\.io/)?oven/bun$/",
+        "public.ecr.aws/lambda/**",
+        "python/cpython",
+        "nodejs/node",
+        "elixir-lang/elixir",
+        "erlang/otp",
+        "golang/go",
+        "ruby/ruby",
+        "oven-sh/bun",
+        "bun",
+        "ruby-version",
+        "actions/python-versions",
+        "actions/go-versions",
+        "actions/node-versions",
+        "/^dhi\\.io/(?:python|node|elixir|erlang|golang|ruby)$/"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "enabled": false
+    },
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "{{manager}} non-major",
+      "groupSlug": "{{manager}}-non-major"
+    },
+    {
+      "matchDatasources": [
+        "docker",
+        "npm",
+        "node-version",
+        "python-version",
+        "ruby-version",
+        "golang-version",
+        "hexpm-bob",
+        "github-tags",
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "/^(?:(?:docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io|public\\.ecr\\.aws/docker)/)?(?:library/)?(?:python|node|elixir|erlang|golang|ruby)$/",
+        "/^(?:docker\\.io/)?(?:cimg|circleci)/(?:python|node|elixir|erlang|go|golang|ruby)$/",
+        "/^(?:docker\\.io/)?hexpm/(?:elixir|erlang)$/",
+        "/^(?:docker\\.io/)?oven/bun$/",
+        "public.ecr.aws/lambda/**",
+        "python/cpython",
+        "nodejs/node",
+        "elixir-lang/elixir",
+        "erlang/otp",
+        "golang/go",
+        "ruby/ruby",
+        "oven-sh/bun",
+        "bun",
+        "ruby-version",
+        "actions/python-versions",
+        "actions/go-versions",
+        "actions/node-versions",
+        "/^dhi\\.io/(?:python|node|elixir|erlang|golang|ruby)$/"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "language runtimes",
+      "groupSlug": "language-runtimes"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "circleci",
+        "github-actions",
+        "kubernetes",
+        "terraform"
+      ],
+      "pinDigests": true
+    },
+    {
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/**",
+        "public.ecr.aws/**",
+        "registry.k8s.io/**",
+        "quay.io/**",
+        "/^\\d+\\.dkr\\.ecr\\.[a-z0-9-]+\\.amazonaws\\.com\\//",
+        "dhi.io/**",
+        "docker.elastic.co/**",
+        "mcr.microsoft.com/**",
+        "gcr.io/**"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "matchJsonata": [
+        "$exists(currentValue) = false or $contains(currentValue, /^v?[0-9]/) = false"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "surnet/alpine-python-wkhtmltopdf"
+      ],
+      "separateMinorPatch": true
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "surnet/alpine-python-wkhtmltopdf"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "enabled": false
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchJsonata": [
+        "$exists(managerData.yarnLock) = false"
+      ],
+      "enabled": true
+    },
+    {
+      "matchManagers": [
+        "pipenv"
+      ],
+      "enabled": false
+    },
+    {
+      "matchJsonata": [
+        "isVulnerabilityAlert = true and (vulnerabilitySeverity in [\"HIGH\", \"CRITICAL\"] or $count(prBodyNotes[$contains($, /\\n#### Severity\\n(- CVSS Score: [0-9.]+ \\/ 10 \\()?(High|Critical)\\b/)]) > 0 or ($count(prBodyNotes[$contains($, /\\n#### Severity\\n(- CVSS Score: [0-9.]+ \\/ 10 \\()?(Low|Medium|Moderate|None)\\b/)]) = 0 and $not(vulnerabilitySeverity in [\"LOW\", \"MEDIUM\", \"MODERATE\"])))"
+      ],
+      "internalChecksFilter": "none",
+      "semanticCommitType": "fix",
+      "prPriority": 10,
+      "statusCheckWhen": {
+        "minimumReleaseAge": "never"
+      }
+    }
+  ]
+}
