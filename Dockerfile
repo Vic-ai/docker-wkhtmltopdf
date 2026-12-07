@@ -1,4 +1,4 @@
-FROM surnet/alpine-python-wkhtmltopdf:3.6.5-0.12.5-small
+FROM surnet/alpine-python-wkhtmltopdf:3.6.5-0.12.5-small@sha256:69e61270df509a2b779a9f465f3f611e7737c25918e2f82693f47afc2811c044
 
 RUN apk update && apk add --no-cache \
   bash
