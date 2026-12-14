@@ -25,21 +25,68 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
+  "commitMessageLowerCase": "never",
+  "commitMessageAction": "upgrade",
+  "commitMessageExtra": "to {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if newVersion}}{{{prettyNewVersion}}}{{else}}{{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}",
+  "labels": [
+    "dependencies"
+  ],
+  "pin": {
+    "commitMessageAction": "upgrade",
+    "group": {
+      "commitMessageTopic": "dependencies to pinned versions",
+      "commitMessageExtra": ""
+    }
+  },
+  "pinDigest": {
+    "commitMessageAction": "upgrade",
+    "group": {
+      "commitMessageTopic": "dependencies to pinned digests",
+      "commitMessageExtra": ""
+    }
+  },
+  "replacement": {
+    "commitMessageAction": "replace"
+  },
   "separateMajorMinor": true,
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
       "* * * * 1"
     ],
-    "minimumReleaseAge": null
+    "minimumReleaseAge": null,
+    "commitMessageAction": "upgrade",
+    "commitMessageTopic": "lock files",
+    "addLabels": [
+      "lock-files"
+    ]
   },
   "forkProcessing": "enabled",
   "packageRules": [
     {
+      "matchPackageNames": [
+        "*"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "rollback",
+        "bump",
+        "replacement"
+      ],
+      "commitMessageTopic": "dependency {{depName}}"
+    },
+    {
       "matchUpdateTypes": [
         "major"
       ],
-      "enabled": false
+      "enabled": false,
+      "addLabels": [
+        "major"
+      ]
     },
     {
       "matchDatasources": [
@@ -118,8 +165,85 @@
         "patch",
         "digest"
       ],
-      "groupName": "{{manager}} non-major",
+      "groupName": "{{manager}} non-major dependencies",
       "groupSlug": "{{manager}}-non-major"
+    },
+    {
+      "matchManagers": [
+        "poetry",
+        "pep621",
+        "pipenv",
+        "pip-compile",
+        "pip_requirements",
+        "pip_setup",
+        "setup-cfg"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "{{manager}} non-major dependencies{{#if packageFileDir}} in {{packageFileDir}}{{/if}}",
+      "groupSlug": "{{manager}}-non-major{{#if packageFileDir}}-{{packageFileDir}}{{/if}}"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "tooling non-major dependencies",
+      "groupSlug": "tooling-non-major"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        "**/*.tf",
+        "**/*.tfvars"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "terraform non-major dependencies",
+      "groupSlug": "terraform-non-major"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        ".circleci/**"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "circleci non-major dependencies",
+      "groupSlug": "circleci-non-major"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        "/(^|/)([Dd]ocker|[Cc]ontainer)file[^/]*$/",
+        "/(^|/|\\.)([Dd]ocker|[Cc]ontainer)file$/"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "dockerfile non-major dependencies",
+      "groupSlug": "dockerfile-non-major"
     },
     {
       "matchDatasources": [
@@ -172,6 +296,15 @@
         "terraform"
       ],
       "pinDigests": true
+    },
+    {
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchDepTypes": [
+        "helm_release"
+      ],
+      "pinDigests": false
     },
     {
       "matchUpdateTypes": [
@@ -233,7 +366,11 @@
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],
-      "enabled": false
+      "schedule": [
+        "* * 1-3 * *"
+      ],
+      "branchTopic": "lock-file-maintenance-monthly",
+      "commitMessageSuffix": "(monthly)"
     },
     {
       "matchManagers": [
@@ -245,13 +382,34 @@
       "matchJsonata": [
         "$exists(managerData.yarnLock) = false"
       ],
-      "enabled": true
+      "schedule": [
+        "* * * * 1"
+      ],
+      "branchTopic": "lock-file-maintenance",
+      "commitMessageSuffix": null
     },
     {
       "matchManagers": [
         "pipenv"
       ],
       "enabled": false
+    },
+    {
+      "matchManagers": [
+        "pipenv"
+      ],
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "enabled": true
+    },
+    {
+      "matchJsonata": [
+        "isVulnerabilityAlert = true"
+      ],
+      "addLabels": [
+        "security"
+      ]
     },
     {
       "matchJsonata": [
@@ -263,6 +421,15 @@
       "statusCheckWhen": {
         "minimumReleaseAge": "never"
       }
+    },
+    {
+      "matchDatasources": [
+        "hex"
+      ],
+      "matchPackageNames": [
+        "oban_pro"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
